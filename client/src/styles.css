@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+:root {
+  color: #192137;
+  background: #f7f8fc;
+  --brand: #5845d6;
+  --brand-dark: #4836b9;
+  --muted: #5d6880;
+  --line: #e6e9f1;
+  --sidebar-width: 224px;
+}
+
+* { scrollbar-color: #ccd1e2 transparent; }
+button:not(:disabled) { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+
+.app-shell { @apply min-h-dvh; display: grid; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); background: linear-gradient(to right, white calc(var(--sidebar-width) - 1px), var(--line) calc(var(--sidebar-width) - 1px), var(--line) var(--sidebar-width), transparent var(--sidebar-width)); }
+.skip-link { @apply fixed z-20 rounded-lg bg-white p-3 font-semibold; left: 12px; top: 12px; transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
+.sidebar { @apply sticky top-0 h-dvh bg-white; border-right: 1px solid var(--line); padding: 24px 16px; }
+.brand { @apply flex w-fit items-center gap-2.5 rounded-lg text-xl font-bold tracking-tight; margin-left: 8px; }
+.brand-icon { @apply grid size-9 place-items-center rounded-[11px] text-white; background: var(--brand); }
+.sidebar-nav { @apply mt-12 grid gap-1; }
+.nav-label { @apply mb-2 ml-3 text-[11px] font-bold uppercase tracking-[0.11em]; color: var(--muted); }
+.sidebar-nav a { @apply flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold; color: var(--muted); }
+.sidebar-nav a:hover { background: #f7f6fc; color: #34287e; }
+.sidebar-nav a[aria-current] { background: #eeebff; color: #4d39c2; }
+
+.topbar { @apply flex min-h-[69px] items-center justify-between gap-3 bg-white px-8 text-sm; border-bottom: 1px solid var(--line); }
+.breadcrumb, .topbar-date { @apply flex items-center gap-2.5; color: var(--muted); }
+.breadcrumb strong { @apply font-semibold; color: #192137; }
+.topbar-date { @apply rounded-lg px-3 py-2 text-[13px] font-medium; border: 1px solid var(--line); }
+.dashboard { @apply mx-auto w-full max-w-[1280px] px-8 pb-10 pt-9; }
+.overview { @apply mb-7; }
+.overview h1 { @apply text-[34px] leading-tight font-bold tracking-[-0.04em]; }
+.overview p { @apply mt-2 text-[15px]; color: var(--muted); }
+
+.summary-grid { @apply mb-7 grid grid-cols-4 gap-4; }
+.summary-card { @apply min-w-0 rounded-[14px] bg-white px-5 pb-4 pt-5; border: 1px solid var(--line); box-shadow: 0 2px 3px #20285c05; }
+.summary-card dt { @apply flex items-center gap-2.5 text-[13px] font-semibold; color: #4c5770; }
+.summary-card dd { @apply mt-2 text-[31px] leading-none font-bold tracking-[-0.045em] tabular-nums; }
+.metric-icon { @apply grid size-9 shrink-0 place-items-center rounded-[10px]; }
+[data-tone="brand"] { color: #5740cc; background: #f0ecff; }
+[data-tone="pending"] { color: #8b5109; background: #fff3dd; }
+[data-tone="progress"] { color: #1e59a2; background: #eaf3ff; }
+[data-tone="complete"] { color: #176a4c; background: #e6f7ee; }
+[data-tone="danger"] { color: #a62436; background: #ffedf0; }
+
+.task-panel { @apply min-w-0 overflow-hidden rounded-[16px] bg-white; border: 1px solid var(--line); box-shadow: 0 2px 4px #20285c05; scroll-margin-top: 16px; }
+.panel-header { @apply flex min-h-[88px] flex-wrap items-center justify-between gap-4 px-6 py-5; }
+.panel-header h2, .dialog h2 { @apply text-xl font-bold tracking-[-0.025em]; }
+.panel-header p { @apply mt-0.5 text-sm; color: var(--muted); }
+.panel-controls { @apply flex min-w-0 flex-wrap items-center gap-3; }
+.search-box { @apply flex h-[42px] w-[240px] items-center gap-2 rounded-lg px-3; border: 1px solid #dce0ec; color: var(--muted); }
+.search-box:focus-within { border-color: var(--brand); box-shadow: 0 0 0 2px #eeeaff; }
+.search-box > svg { @apply shrink-0; }
+.search-box input { @apply h-full w-full min-w-0 text-sm outline-none; color: #192137; }
+.search-box input::placeholder { color: var(--muted); }
+.search-box input::-webkit-search-cancel-button { display: none; }
+.search-box .icon-button { @apply size-8 shrink-0; margin-right: -7px; }
+.button { @apply inline-flex min-h-[42px] shrink-0 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors; }
+.button:disabled { @apply cursor-not-allowed opacity-55; }
+.button-primary { @apply text-white; background: var(--brand); box-shadow: 0 1px 2px #38278533; }
+.button-primary:not(:disabled):hover { background: var(--brand-dark); }
+.button-secondary { @apply bg-white; border: 1px solid #dce0ec; color: #36415b; }
+.button-secondary:not(:disabled):hover { background: #f4f5f9; }
+.button-danger { @apply bg-[#b52e40] text-white; }
+.button-danger:not(:disabled):hover { @apply bg-[#9f2031]; }
+
+.task-row { display: grid; grid-template-columns: minmax(0, 1fr) 150px 145px 88px; align-items: center; gap: 14px; padding-inline: 24px; }
+.task-table-head { @apply bg-[#f8f9fd] text-[11px] font-bold uppercase tracking-[0.07em]; border-block: 1px solid var(--line); color: var(--muted); }
+.task-table-head .task-row { min-height: 40px; }
+.task-table-item { @apply min-h-[71px] py-3; border-bottom: 1px solid #eef0f5; }
+.task-table-item:hover { background: #fcfcff; }
+.task-name { @apply flex min-w-0 items-start gap-3; }
+.task-icon { @apply grid size-9 shrink-0 place-items-center rounded-[9px] bg-[#f0effd] text-[#6552cc]; }
+.task-title { @apply text-sm font-semibold [overflow-wrap:anywhere]; }
+.task-description { @apply mt-0.5 text-[13px] leading-[1.4] whitespace-pre-line [overflow-wrap:anywhere]; color: var(--muted); }
+.badge { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] leading-4 font-semibold whitespace-nowrap; }
+.task-date { @apply flex items-center gap-1.5 text-[13px] whitespace-nowrap; color: #4c5770; }
+.task-date svg { color: #6a7791; }
+.task-actions { @apply flex justify-end gap-1; }
+.icon-button { @apply inline-grid size-9 shrink-0 place-items-center rounded-lg transition-colors; color: #5d6880; }
+.icon-button:not(:disabled):hover { @apply bg-[#efedfb] text-[#4d39bc]; }
+.icon-button.delete-action:not(:disabled):hover { @apply bg-[#ffedf0] text-[#a62436]; }
+.icon-button:disabled { @apply opacity-45; }
+.panel-footer { @apply min-h-12 px-6 py-3.5 text-[13px]; color: var(--muted); }
+.panel-state { @apply flex min-h-[254px] flex-col items-center justify-center gap-2 px-5 py-10 text-center; border-block: 1px solid var(--line); color: var(--muted); }
+.panel-state h3 { @apply mt-1 text-base font-bold text-[#192137]; }
+.panel-state p { @apply text-sm; }
+.panel-state .button { @apply mt-3; }
+.state-icon { @apply mx-auto grid size-11 place-items-center rounded-xl; }
+.state-icon:not([data-tone]) { @apply bg-[#f0ecff] text-[#5740cc]; }
+
+.dialog { @apply fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[min(100%-2rem,500px)] overflow-auto rounded-2xl bg-white p-0 text-[#192137]; border: 1px solid var(--line); box-shadow: 0 24px 80px #17142e42; }
+.dialog::backdrop { background: #11172b70; }
+.dialog-header { @apply relative px-6 pb-4 pt-6; }
+.dialog-header .state-icon { @apply mx-0 mb-3; }
+.dialog-header > .icon-button { @apply absolute right-4 top-4; }
+.dialog-header p { @apply mt-1 text-sm [overflow-wrap:anywhere]; color: var(--muted); }
+.dialog-body { @apply grid min-w-0 gap-4 px-6 pb-5; }
+.form-field { @apply grid min-w-0 gap-1.5; }
+.form-field label { @apply text-sm font-semibold; }
+.form-field label span { @apply font-normal; color: var(--muted); }
+.form-field input, .form-field textarea, .form-field select { @apply min-h-[42px] w-full min-w-0 rounded-lg bg-white px-3 py-2 text-sm; border: 1px solid #d8deeb; }
+.form-field textarea { @apply resize-y; }
+.form-field [aria-invalid="true"] { border-color: #b52e40; }
+.field-error { @apply text-xs text-[#a62436]; }
+.select-wrap { @apply relative; }
+.select-wrap select { @apply appearance-none pr-8; }
+.select-wrap svg { @apply pointer-events-none absolute right-3 top-3.5; color: var(--muted); }
+.dialog-footer { @apply flex flex-wrap justify-end gap-2 bg-[#fcfcfe] px-6 py-4; border-top: 1px solid var(--line); }
+.form-error { @apply flex items-start gap-2 rounded-lg bg-[#ffedf0] px-3 py-2.5 text-sm text-[#a62436]; }
+.notice-region { @apply fixed bottom-5 right-5 z-10; }
+.notice { @apply flex items-center gap-2.5 rounded-lg bg-white py-1.5 pl-3.5 pr-1.5 text-sm font-semibold text-[#176a4c] shadow-lg; border: 1px solid #cce7d9; }
+
+@media (max-width: 1100px) {
+  :root { --sidebar-width: 184px; }
+  .task-row { grid-template-columns: minmax(0, 1fr) 110px 109px 76px; gap: 8px; }
+  .dashboard, .topbar { @apply px-6; }
+  .summary-card { @apply px-3.5; }
+}
+
+@media (max-width: 850px) {
+  .app-shell { display: block; background: none; }
+  .sidebar { @apply static flex h-auto flex-wrap items-center justify-between gap-3 px-6 py-3; border-right: 0; border-bottom: 1px solid var(--line); }
+  .brand { margin-left: 0; }
+  .sidebar-nav { @apply mt-0 flex items-center; }
+  .nav-label { display: none; }
+  .topbar { @apply min-h-[52px]; }
+  .dashboard { @apply pt-7; }
+}
+
+@media (max-width: 640px) {
+  .sidebar, .dashboard, .topbar { @apply px-4; }
+  .sidebar-nav a { @apply gap-1.5 px-2 py-2 text-xs; }
+  .sidebar-nav a svg { @apply size-4; }
+  .topbar-date { @apply px-2 py-1 text-xs; }
+  .overview { @apply mb-5; }
+  .overview h1 { @apply text-[28px]; }
+  .summary-grid { @apply mb-5 grid-cols-2 gap-2.5; }
+  .summary-card { @apply p-3; }
+  .metric-icon { @apply size-7; }
+  .metric-icon svg { @apply size-4; }
+  .summary-card dt { @apply gap-2 text-xs; }
+  .summary-card dd { @apply text-2xl; }
+  .panel-header { @apply px-4; }
+  .panel-controls { @apply w-full flex-nowrap gap-2; }
+  .search-box { @apply min-w-0 flex-1; }
+  .button { @apply px-3; }
+  .task-table-head { @apply sr-only; }
+  .task-table-item { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding: 13px 16px; }
+  .task-name { grid-column: 1 / -1; }
+  .task-status { grid-column: 1; grid-row: span 1; }
+  .task-date { grid-column: 1; }
+  .task-actions { grid-column: 2; grid-row: 2 / span 2; }
+  .task-actions .icon-button { @apply size-11; }
+  .panel-footer { @apply px-4; }
+  .dialog-header, .dialog-body, .dialog-footer { @apply px-4; }
+}

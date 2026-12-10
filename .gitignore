@@ -155,3 +155,9 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# SQLite runtime data and browser test output
+server/database/data/
+*.sqlite
+*.sqlite-*
+test-results/
